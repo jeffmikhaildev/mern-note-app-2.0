@@ -18,6 +18,7 @@ job.start();
 const PORT = process.env.PORT || 5001;
 const __dirname = path.resolve();
 
+// middleware
 // for deployment
 if (process.env.NODE_ENV !== "production") {
 	app.use(
@@ -27,7 +28,6 @@ if (process.env.NODE_ENV !== "production") {
 	);
 }
 
-// middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(rateLimiter);
